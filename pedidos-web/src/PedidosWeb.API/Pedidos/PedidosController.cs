@@ -13,7 +13,7 @@ public sealed class PedidosController : ControllerBase
 
     public PedidosController(IPedidoService pedidoService)
     {
-        _pedidoService = pedidoService;
+        _pedidoService = pedidoService; 
     }
 
     /// <summary>
