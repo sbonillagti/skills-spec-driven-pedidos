@@ -30,6 +30,7 @@ public sealed class PedidosController : ControllerBase
             ? Ok(resultado.Valor)
             : ResultadoHttpHelper.ProblemaDesdeErrores(this, resultado.Errores);
     }
+    
 
     /// <summary>
     /// Consulta un pedido por su identificador.
