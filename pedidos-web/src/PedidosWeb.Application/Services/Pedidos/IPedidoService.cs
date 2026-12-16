@@ -12,4 +12,9 @@ public interface IPedidoService
     /// Obtiene un pedido por su identificador.
     /// </summary>
     Task<Result<PedidoDto>> ObtenerPorIdAsync(int id, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Lista una página de pedidos que cumplen los filtros, ordenados por nombre del cliente y fecha.
+    /// </summary>
+    Task<Result<ListadoPedidosDto>> ListarAsync(ListarPedidosRequest request, CancellationToken cancellationToken);
 }

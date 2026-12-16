@@ -8,4 +8,6 @@ namespace PedidosWeb.Application.Abstractions.Repositories;
 public interface IPedidoRepository
 {
     Task<Pedido?> ObtenerPorIdAsync(int id, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Pedido>> ObtenerTodosAsync(CancellationToken cancellationToken);
 }

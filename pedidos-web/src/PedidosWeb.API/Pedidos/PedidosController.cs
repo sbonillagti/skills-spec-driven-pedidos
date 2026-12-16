@@ -17,6 +17,21 @@ public sealed class PedidosController : ControllerBase
     }
 
     /// <summary>
+    /// Lista una página de pedidos filtrados por cliente, estado y rango de fechas (HU-01).
+    /// </summary>
+    [HttpGet]
+    [ProducesResponseType<ListadoPedidosDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ListarAsync([FromQuery] ListarPedidosRequest request, CancellationToken cancellationToken)
+    {
+        var resultado = await _pedidoService.ListarAsync(request, cancellationToken);
+
+        return resultado.EsExitoso
+            ? Ok(resultado.Valor)
+            : ResultadoHttpHelper.ProblemaDesdeErrores(this, resultado.Errores);
+    }
+
+    /// <summary>
     /// Consulta un pedido por su identificador.
     /// </summary>
     [HttpGet("{id:int}")]

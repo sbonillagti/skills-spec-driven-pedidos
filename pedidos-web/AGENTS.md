@@ -10,14 +10,14 @@ Desde la carpeta `pedidos-web/`:
 - Testear: `dotnet test`
 - Ejecutar la API: `dotnet run --project src/PedidosWeb.API` (escucha en http://localhost:5080).
 
-## Arquitectura y estilo
+## Arquitectura
 - Dependencias: Domain ← Application ← Infrastructure; la API referencia Application e Infrastructure.
 - Domain: entidades y enums. Application: servicios, DTOs, `Result` y errores. Infrastructure: repositorios en memoria. API: controllers delgados.
 - Nombres en español; los enums llevan el prefijo `Enum` (`EnumEstadoPedido`, `EnumTipoError`).
 - Dinero con `decimal`; fechas con `DateOnly`.
 - Los servicios devuelven `Result` / `Result<T>`; los errores esperables van con `Result.Fail`, no con excepciones.
 - Errores centralizados en `Application/Messages/` (`PedidoErrores`), con código `Pedido.Xxx` y un `EnumTipoError`.
-- El controller solo traduce el `Result` a HTTP con `ResultadoHttpHelper`: ProblemDetails con `codigo` (Validacion → 400, NoEncontrado → 404, Conflicto → 409).
+- El controller solo traduce el `Result` a HTTP con `ResultadoHttpHelper`: ProblemDetails con `codigo` y la lista `errores` (Validacion → 400, NoEncontrado → 404, Conflicto → 409).
 - Las versiones de los paquetes NuGet se declaran en `Directory.Packages.props`.
 
 ## Tests
