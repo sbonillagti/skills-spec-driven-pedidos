@@ -279,3 +279,4 @@ public sealed class PedidoServiceListarTests
         Assert.All(resultado.Errores, e => Assert.Equal(EnumTipoError.Validacion, e.Tipo));
     }
 }
+
