@@ -110,7 +110,7 @@ public sealed class PedidoServiceListarTests
     {
         var resultado = await _servicio.ListarAsync(new ListarPedidosRequest { Estado = 9 }, CancellationToken.None);
 
-        AssertFailConErrores(resultado, PedidoErrores.EstadoInvalido);
+        Assert_FailCon_Errores(resultado, PedidoErrores.EstadoInvalido);
     }
 
     [Fact] // CA-12
@@ -152,7 +152,7 @@ public sealed class PedidoServiceListarTests
             Hasta = new DateOnly(2026, 10, 1)
         }, CancellationToken.None);
 
-        AssertFailConErrores(resultado, PedidoErrores.FechasInvertidas);
+        Assert_FailCon_Errores(resultado, PedidoErrores.FechasInvertidas);
     }
 
     [Fact] // CA-16
@@ -189,7 +189,7 @@ public sealed class PedidoServiceListarTests
     {
         var resultado = await _servicio.ListarAsync(new ListarPedidosRequest { Pagina = 0 }, CancellationToken.None);
 
-        AssertFailConErrores(resultado, PedidoErrores.PaginacionInvalida);
+        Assert_FailCon_Errores(resultado, PedidoErrores.PaginacionInvalida);
     }
 
     [Fact] // CA-20
@@ -228,7 +228,7 @@ public sealed class PedidoServiceListarTests
             Hasta = new DateOnly(2026, 10, 1)
         }, CancellationToken.None);
 
-        AssertFailConErrores(
+        Assert_FailCon_Errores(
             resultado,
             PedidoErrores.PaginacionInvalida,
             PedidoErrores.EstadoInvalido,
@@ -272,7 +272,7 @@ public sealed class PedidoServiceListarTests
         return ids;
     }
 
-    private static void AssertFailConErrores(Result resultado, params Error[] esperados)
+    private static void Assert_FailCon_Errores(Result resultado, params Error[] esperados)
     {
         Assert.False(resultado.EsExitoso);
         Assert.Equal(esperados.Select(e => e.Codigo), resultado.Errores.Select(e => e.Codigo));
